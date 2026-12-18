@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --color-accent-300: #5eead4;
+  --color-accent-400: #2dd4bf;
+  --color-accent-500: #14b8a6;
+  --color-accent-600: #0d9488;
+  --color-accent-700: #0f766e;
+  --color-ink-950: #07090f;
+  --color-ink-900: #0b0f17;
+  --color-ink-800: #121826;
+  --color-ink-700: #1c2434;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-slate-50 text-slate-700 antialiased dark:bg-ink-950 dark:text-slate-300;
+}
+
+::selection {
+  @apply bg-accent-400/30;
+}
+
+/* In the components layer, so Tailwind utilities on the same element (like `hidden`) win. */
+@layer components {
+.container-x {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+.eyebrow {
+  @apply font-display text-sm font-medium uppercase tracking-[0.2em] text-accent-600 dark:text-accent-300;
+}
+
+.section-title {
+  @apply mt-3 font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white;
+}
+
+.card {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/8 dark:bg-ink-900 dark:shadow-none;
+}
+
+.chip {
+  @apply inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300;
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-full bg-accent-500 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-accent-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-white dark:border-white/15 dark:text-white dark:hover:border-white/30 dark:hover:bg-white/5;
+}
+}
+
+/* Fade sections in as they scroll into view. Siblings get a small stagger via --i. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  filter: blur(4px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s ease;
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Hero entrance on page load. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+/* Slowly drifting background glows. */
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.08); }
+  66% { transform: translate(-30px, 20px) scale(0.95); }
+}
+.blob { animation: blob 16s ease-in-out infinite; }
+.blob-delay { animation-delay: -8s; }
+
+/* Gentle up-and-down float for the badges around the photo. */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float { animation: float 5s ease-in-out infinite; }
+.float-delay { animation-delay: -2.5s; }
+
+/* Shimmering gradient text. */
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+.text-shine {
+  background-size: 200% auto;
+  animation: shine 5s linear infinite;
+}
+
+/* Endless horizontal strip of platform names. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee { animation: marquee 40s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+
+/* Rotating word in the headline. */
+.word-enter-active, .word-leave-active { transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.word-enter-from { opacity: 0; transform: translateY(60%); filter: blur(6px); }
+.word-leave-to { opacity: 0; transform: translateY(-60%); filter: blur(6px); }
+
+/* Soft light that follows the mouse over a card (--mx/--my set in app.vue). */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(45 212 191 / 0.12), transparent 45%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .rise, .blob, .float, .text-shine, .marquee { animation: none; }
+}
