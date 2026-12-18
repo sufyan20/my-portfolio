@@ -3,9 +3,9 @@ import { caseStudy } from '~/data/profile'
 </script>
 
 <template>
-  <section id="work" class="border-y border-slate-200 bg-white py-20 sm:py-28 dark:border-white/5 dark:bg-ink-900/50">
+  <section id="work" class="border-y border-slate-200 bg-white py-16 sm:py-28 dark:border-white/5 dark:bg-ink-900/50">
     <div class="container-x">
-      <div class="reveal flex flex-wrap items-end justify-between gap-6">
+      <div class="reveal flex flex-wrap items-end justify-between gap-5 sm:gap-6">
         <div class="max-w-2xl">
           <p class="eyebrow">Featured work</p>
           <h2 class="section-title">{{ caseStudy.name }}: local marketing, end to end</h2>
@@ -16,7 +16,7 @@ import { caseStudy } from '~/data/profile'
         </a>
       </div>
 
-      <div class="mt-12 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
+      <div class="mt-8 grid gap-6 sm:mt-12 lg:grid-cols-[1fr_1.3fr]">
         <div class="reveal spotlight card flex flex-col p-5 sm:p-8">
           <BrowserFrame
             class="mb-6"
@@ -39,7 +39,9 @@ import { caseStudy } from '~/data/profile'
           </div>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="min-w-0">
+          <h3 class="mb-3 font-display font-semibold text-slate-900 sm:hidden dark:text-white">What I built</h3>
+          <SwipeRow :count="caseStudy.modules.length" grid="gap-4 sm:grid-cols-2" label="myls.ch modules">
           <div
             v-for="(m, i) in caseStudy.modules"
             :key="m.title"
@@ -49,6 +51,7 @@ import { caseStudy } from '~/data/profile'
             <h3 class="pr-8 font-display font-semibold text-slate-900 dark:text-white">{{ m.title }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{{ m.text }}</p>
           </div>
+          </SwipeRow>
         </div>
       </div>
     </div>

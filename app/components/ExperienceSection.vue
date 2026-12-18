@@ -3,7 +3,7 @@ import { education, experience, testimonial } from '~/data/profile'
 </script>
 
 <template>
-  <section id="experience" class="py-20 sm:py-28">
+  <section id="experience" class="py-16 sm:py-28">
     <div class="container-x grid gap-14 lg:grid-cols-[1.4fr_1fr]">
       <div>
         <div class="reveal">
@@ -11,7 +11,7 @@ import { education, experience, testimonial } from '~/data/profile'
           <h2 class="section-title">7+ years as a full-stack developer</h2>
         </div>
 
-        <ol class="mt-12 space-y-10 border-l border-slate-200 dark:border-white/10">
+        <ol class="mt-8 space-y-10 sm:mt-12 border-l border-slate-200 dark:border-white/10">
           <li v-for="job in experience" :key="job.company" class="reveal relative pl-6 sm:pl-8">
             <span class="absolute top-1.5 -left-[7px] size-3.5 rounded-full border-2 border-accent-500 bg-slate-50 dark:bg-ink-950" />
             <p v-if="job.period" class="text-sm font-medium text-accent-600 dark:text-accent-300">{{ job.period }}</p>
@@ -25,7 +25,7 @@ import { education, experience, testimonial } from '~/data/profile'
             </ul>
             <BrowserFrame
               v-if="job.screenshot && job.url"
-              class="mt-5 max-w-md"
+              class="pressable mt-5 max-w-md"
               :src="job.screenshot.src"
               :width="job.screenshot.width"
               :height="job.screenshot.height"
@@ -58,7 +58,7 @@ import { education, experience, testimonial } from '~/data/profile'
           </div>
         </div>
 
-        <a href="#education" class="reveal spotlight card group flex gap-4 p-6 transition hover:border-sky-400/40">
+        <a href="#education" class="reveal spotlight card pressable group flex gap-4 p-6 hover:border-sky-400/40">
           <div class="grid size-11 shrink-0 place-items-center rounded-xl bg-sky-400/10 text-sky-500 ring-1 ring-sky-400/25">
             <AppIcon name="cap" class="size-5" />
           </div>

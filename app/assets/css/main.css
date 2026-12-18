@@ -20,11 +20,45 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   @apply bg-slate-50 text-slate-700 antialiased dark:bg-ink-950 dark:text-slate-300;
+  /* keep content clear of the notch in landscape */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* One clear keyboard focus ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-accent-400);
+  outline-offset: 3px;
+}
+
+/* Swipeable card rows on phones (see SwipeRow.vue); a plain grid from `sm` up. */
+@media (max-width: 639.98px) {
+  .swipe {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem 0.5rem;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+  /* cards come in as they are swiped into view, without waiting for a stagger */
+  .swipe > .reveal { transition-delay: 0ms; }
 }
 
 ::selection {
@@ -38,11 +72,11 @@ body {
 }
 
 .eyebrow {
-  @apply font-display text-sm font-medium uppercase tracking-[0.2em] text-accent-600 dark:text-accent-300;
+  @apply font-display text-xs font-medium uppercase tracking-[0.2em] text-accent-600 sm:text-sm dark:text-accent-300;
 }
 
 .section-title {
-  @apply mt-3 font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white;
+  @apply mt-3 font-display text-[1.75rem] leading-tight font-semibold tracking-tight text-balance text-slate-900 sm:text-4xl dark:text-white;
 }
 
 .card {
@@ -54,11 +88,16 @@ body {
 }
 
 .btn-primary {
-  @apply inline-flex items-center gap-2 rounded-full bg-accent-500 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-accent-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400;
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-5 py-3 text-sm font-semibold text-ink-950 shadow-lg shadow-accent-500/20 transition duration-200 select-none hover:bg-accent-400 hover:shadow-accent-500/35 active:scale-[0.97];
 }
 
 .btn-ghost {
-  @apply inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-white dark:border-white/15 dark:text-white dark:hover:border-white/30 dark:hover:bg-white/5;
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white/40 px-5 py-3 text-sm font-semibold text-slate-800 transition duration-200 select-none hover:border-slate-400 hover:bg-white active:scale-[0.97] dark:border-white/15 dark:bg-white/[0.02] dark:text-white dark:hover:border-white/30 dark:hover:bg-white/5;
+}
+
+/* Cards that are links shrink a touch when pressed, like native list items. */
+.pressable {
+  @apply transition duration-200 active:scale-[0.985];
 }
 }
 

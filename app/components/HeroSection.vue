@@ -23,7 +23,7 @@ function onMove(e: MouseEvent) {
 </script>
 
 <template>
-  <section id="top" class="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
+  <section id="top" class="relative overflow-hidden pt-[calc(env(safe-area-inset-top)+5.5rem)] pb-14 sm:pt-40 sm:pb-24">
     <!-- drifting glows and a faint grid -->
     <div class="pointer-events-none absolute inset-0 -z-10">
       <div class="blob absolute -top-40 left-[10%] h-[30rem] w-[40rem] rounded-full bg-accent-400/20 blur-3xl dark:bg-accent-500/15" />
@@ -35,6 +35,25 @@ function onMove(e: MouseEvent) {
 
     <div class="container-x grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
       <div>
+        <!-- phones: a compact profile header, like in an app -->
+        <div class="rise mb-6 flex items-center gap-4 sm:hidden" style="--i: 0">
+          <div class="relative shrink-0">
+            <div class="absolute -inset-1 rounded-[1.4rem] bg-gradient-to-br from-accent-400 to-sky-500 opacity-70 blur-md" />
+            <img
+              :src="profile.photo"
+              :alt="`Portrait of ${profile.name}`"
+              width="160"
+              height="160"
+              class="relative size-[4.5rem] rounded-[1.2rem] object-cover object-top ring-2 ring-white dark:ring-ink-900"
+            >
+            <span class="absolute -right-1 -bottom-1 size-4 rounded-full bg-emerald-400 ring-[3px] ring-slate-50 dark:ring-ink-950" aria-hidden="true" />
+          </div>
+          <div class="min-w-0">
+            <p class="font-display text-lg leading-tight font-semibold text-slate-900 dark:text-white">{{ profile.name }}</p>
+            <p class="mt-0.5 text-[13px] text-slate-500 dark:text-slate-400">{{ profile.role }}</p>
+          </div>
+        </div>
+
         <p class="rise chip gap-2 !py-1.5" style="--i: 0">
           <span class="relative flex size-2">
             <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent-400 opacity-60" />
@@ -57,16 +76,16 @@ function onMove(e: MouseEvent) {
           that businesses rely on.
         </h1>
 
-        <p class="rise mt-6 max-w-xl text-base leading-relaxed sm:text-lg text-slate-600 dark:text-slate-400" style="--i: 2">
+        <p class="rise mt-5 max-w-xl text-[15px] leading-relaxed text-pretty text-slate-600 sm:mt-6 sm:text-lg dark:text-slate-400" style="--i: 2">
           {{ profile.intro }}
         </p>
 
-        <div class="rise mt-8 flex flex-wrap items-center gap-3" style="--i: 3">
-          <a href="#contact" class="btn-primary group">
+        <div class="rise mt-7 grid gap-3 min-[380px]:grid-cols-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center" style="--i: 3">
+          <a href="#contact" class="btn-primary group !py-3.5 sm:!py-3">
             Let’s work together
             <AppIcon name="arrow" class="size-4 transition group-hover:translate-x-1" />
           </a>
-          <a :href="profile.whatsapp.url" target="_blank" rel="noopener" class="btn-ghost group">
+          <a :href="profile.whatsapp.url" target="_blank" rel="noopener" class="btn-ghost group !py-3.5 sm:!py-3">
             <AppIcon name="whatsapp" class="size-4 text-[#25D366] transition group-hover:scale-110" />
             WhatsApp me
           </a>
@@ -78,7 +97,7 @@ function onMove(e: MouseEvent) {
         </div>
       </div>
 
-      <div class="rise relative order-first mx-auto w-36 sm:w-48 lg:order-none lg:w-52 xl:w-56" style="--i: 2">
+      <div class="rise relative order-first mx-auto hidden w-48 sm:block lg:order-none lg:w-52 xl:w-56" style="--i: 2">
         <!-- rotating gradient ring behind the photo -->
         <div class="absolute -inset-6 -z-10 rounded-[2.5rem] bg-[conic-gradient(from_0deg,rgb(45_212_191/0.45),rgb(56_189_248/0.3),transparent,rgb(45_212_191/0.45))] opacity-70 blur-2xl motion-safe:animate-[spin_14s_linear_infinite]" />
 
@@ -115,16 +134,16 @@ function onMove(e: MouseEvent) {
       </div>
     </div>
 
-    <div class="container-x mt-14 sm:mt-20">
+    <div class="container-x mt-10 sm:mt-20">
       <dl class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <div
           v-for="(s, i) in stats"
           :key="s.label"
-          class="reveal spotlight card px-4 py-4 transition sm:px-6 sm:py-5 hover:-translate-y-1 hover:border-accent-500/40"
+          class="reveal spotlight card flex flex-col-reverse justify-end px-4 py-4 transition sm:px-6 sm:py-5 hover:-translate-y-1 hover:border-accent-500/40"
           :style="{ '--i': i }"
         >
-          <dt class="text-sm text-slate-500 dark:text-slate-400">{{ s.label }}</dt>
-          <dd class="mt-1 font-display text-2xl font-semibold text-slate-900 sm:text-4xl dark:text-white">
+          <dt class="mt-1 text-xs leading-snug text-slate-500 sm:text-sm dark:text-slate-400">{{ s.label }}</dt>
+          <dd class="bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text font-display text-[1.75rem] leading-none font-semibold text-transparent sm:text-4xl dark:from-white dark:to-slate-400">
             <CountUp :to="s.value" :suffix="s.suffix" />
           </dd>
         </div>

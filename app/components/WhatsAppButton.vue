@@ -1,16 +1,28 @@
 <script setup lang="ts">
 import { profile } from '~/data/profile'
 
-// Show the button once the visitor has scrolled past the hero.
-const visible = ref(false)
+// Show the button once the visitor has scrolled past the hero,
+// and hide it again over the contact section, which has its own WhatsApp card.
+const pastHero = ref(false)
+const atContact = ref(false)
+const visible = computed(() => pastHero.value && !atContact.value)
+let io: IntersectionObserver | undefined
 function onScroll() {
-  visible.value = window.scrollY > 500
+  pastHero.value = window.scrollY > 500
 }
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
+  const contact = document.querySelector('#contact')
+  if (contact) {
+    io = new IntersectionObserver(([e]) => (atContact.value = !!e?.isIntersecting), { threshold: 0 })
+    io.observe(contact)
+  }
 })
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  io?.disconnect()
+})
 </script>
 
 <template>
@@ -25,7 +37,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       :href="profile.whatsapp.url"
       target="_blank"
       rel="noopener"
-      class="group fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-white shadow-xl shadow-[#25D366]/30 transition hover:pr-5"
+      class="group fixed right-4 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.25rem)] z-40 flex items-center gap-2 rounded-full bg-[#25D366] p-3 text-white shadow-xl shadow-[#25D366]/30 transition active:scale-90 sm:right-5 sm:p-3.5 lg:bottom-6 hover:pr-5"
       aria-label="Chat on WhatsApp"
     >
       <span class="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366] opacity-30 [animation-duration:2.5s]" />

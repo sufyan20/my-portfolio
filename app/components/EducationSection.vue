@@ -3,14 +3,14 @@ import { education } from '~/data/profile'
 </script>
 
 <template>
-  <section id="education" class="py-20 sm:py-28">
+  <section id="education" class="py-16 sm:py-28">
     <div class="container-x">
       <div class="reveal max-w-2xl">
         <p class="eyebrow">Education</p>
         <h2 class="section-title">Master’s degree in Computer Science</h2>
       </div>
 
-      <div class="mt-12 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+      <div class="mt-8 grid gap-6 sm:mt-12 lg:grid-cols-[1fr_1.4fr]">
         <!-- degree card -->
         <div class="reveal spotlight card relative overflow-hidden p-6 sm:p-8">
           <div class="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full bg-sky-400/10 blur-2xl" />
@@ -29,7 +29,7 @@ import { education } from '~/data/profile'
         </div>
 
         <!-- course highlights -->
-        <div class="grid gap-4 sm:grid-cols-2">
+        <SwipeRow :count="education.highlights.length" grid="gap-4 sm:grid-cols-2" label="Course highlights">
           <div v-for="h in education.highlights" :key="h.title" class="reveal spotlight card p-6">
             <h3 class="font-display font-semibold text-slate-900 dark:text-white">{{ h.title }}</h3>
             <ul class="mt-3 space-y-2">
@@ -39,7 +39,7 @@ import { education } from '~/data/profile'
               </li>
             </ul>
           </div>
-        </div>
+        </SwipeRow>
       </div>
     </div>
   </section>
